@@ -1,11 +1,19 @@
 import { useEffect, useState, useRef } from "react";
 import "./EmailApp.css";
 
-const API_BASE_URL =
-  (
-    process.env.REACT_APP_API_BASE_URL ||
-    (typeof window !== "undefined" ? window.location.origin : "")
-  ).replace(/\/$/, "");
+// const API_BASE_URL =
+//   (
+//     process.env.REACT_APP_API_BASE_URL ||
+//     (typeof window !== "undefined" ? window.location.origin : "")
+//   ).replace(/\/$/, "");
+
+const API_BASE_URL = (
+  process.env.REACT_APP_API_BASE_URL ||
+  (typeof window !== "undefined" && window.location.port === "3000"
+    ? "http://localhost:5001"
+    : window.location.origin)
+).replace(/\/$/, "");
+
 const PAGE_SIZE = 25;
 const EMOJI_PRESET = ["??", "??", "??", "??", "??", "??", "??", "??", "??", "?", "??"];
 

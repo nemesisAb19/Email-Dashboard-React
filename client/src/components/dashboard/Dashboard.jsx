@@ -1,10 +1,18 @@
 import { useEffect, useState } from "react";
 import "./dashboard.css";
 
+// const apiBase =
+//   process.env.REACT_APP_API_BASE_URL ||
+//   (typeof window !== "undefined" ? window.location.origin : "");
+// const API_BASE_URL = `${apiBase.replace(/\/$/, "")}/api`;
+
 const apiBase =
   process.env.REACT_APP_API_BASE_URL ||
-  (typeof window !== "undefined" ? window.location.origin : "");
+  (typeof window !== "undefined" && window.location.port === "3000"
+    ? "http://localhost:5001"
+    : window.location.origin);
 const API_BASE_URL = `${apiBase.replace(/\/$/, "")}/api`;
+
 
 const Dashboard = ({
   onLogout,
