@@ -2,7 +2,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import "./analytics.css";
 
 const API_BASE_URL =
-  process.env.REACT_APP_API_BASE_URL || "http://localhost:5001";
+  (
+    process.env.REACT_APP_API_BASE_URL ||
+    (typeof window !== "undefined" ? window.location.origin : "")
+  ).replace(/\/$/, "");
 const TABLE_PAGE_SIZE = 10;
 
 const defaultRange = () => {

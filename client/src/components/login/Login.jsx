@@ -14,8 +14,13 @@ const Login = ({ onSuccess }) => {
     setError("");
     setIsSubmitting(true);
 
+    const API_BASE_URL = (
+      process.env.REACT_APP_API_BASE_URL ||
+      (typeof window !== "undefined" ? window.location.origin : "")
+    ).replace(/\/$/, "");
+
     try {
-      const response = await fetch("http://localhost:5001/api/login", {
+      const response = await fetch(`${API_BASE_URL}/api/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

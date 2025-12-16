@@ -11,7 +11,7 @@ from email import encoders
 from email.utils import parsedate_to_datetime
 
 import requests
-from flask import Flask, request, jsonify, send_file, send_from_directory
+from flask import Flask, request, jsonify, send_file, send_from_directory, session
 from flask_cors import CORS
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
@@ -365,6 +365,7 @@ def login():
     password = payload.get('password', '').strip()
 
     if username == ADMIN_USERNAME and password == ADMIN_PASSWORD:
+        session['authenticated'] = True
         return jsonify({'success': True}), 200
 
     return jsonify({'success': False, 'message': 'Invalid username or password'}), 401
